@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3R Massfin Equipments Pvt. Ltd.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8281E;
+    --dark-red: #9e1e16;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --mid: #1c1c1c;
+    --steel: #2a2a2a;
+    --light-steel: #3a3a3a;
+    --offwhite: #f0ece6;
+    --white: #ffffff;
+    --muted: #888888;
+    --accent: #e8c84a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--offwhite);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 72px;
+    background: rgba(10,10,10,0.92);
+    border-bottom: 1px solid var(--steel);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--dark-red) !important; color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,40,30,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,40,30,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-red-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--red);
+  }
+
+  .hero-big-number {
+    position: absolute;
+    right: -0.02em;
+    bottom: -0.15em;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28vw;
+    color: rgba(255,255,255,0.025);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    max-width: 800px;
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--dark-red); transform: translateX(3px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--offwhite);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 1.5rem;
+    border: 1px solid var(--steel);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--offwhite); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--steel);
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--red); }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 6rem 4rem; }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--dark);
+    border-top: 1px solid var(--steel);
+    border-bottom: 1px solid var(--steel);
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-left h2 { margin-bottom: 1.5rem; }
+
+  .about-left p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--steel);
+  }
+
+  .about-feature:first-child { border-top: 1px solid var(--steel); }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--red);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .feature-icon svg { width: 22px; height: 22px; fill: var(--white); }
+
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .feature-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── PRODUCTS ─── */
+  #products { background: var(--black); }
+
+  .products-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--steel);
+  }
+
+  .product-card {
+    background: var(--dark);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-card:hover { background: var(--mid); }
+
+  .product-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .product-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(200,40,30,0.12);
+    border: 1px solid rgba(200,40,30,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .product-icon svg { width: 28px; height: 28px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .product-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .product-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--steel);
+    font-size: 0.8rem;
+  }
+
+  .spec-key {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .spec-val {
+    color: var(--offwhite);
+    font-weight: 600;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .product-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .product-tag::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--dark);
+    border-top: 1px solid var(--steel);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+
+  .contact-left h2 { margin-bottom: 1rem; }
+
+  .contact-left p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--steel);
+  }
+
+  .contact-item:first-child { border-top: 1px solid var(--steel); }
+
+  .contact-item-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--steel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-item-icon svg { width: 16px; height: 16px; stroke: var(--red); fill: none; stroke-width: 2; }
+
+  .contact-item-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-item-value {
+    font-size: 0.95rem;
+    color: var(--offwhite);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .contact-item-value a {
+    color: var(--offwhite);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item-value a:hover { color: var(--red); }
+
+  /* ─── FORM ─── */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--steel);
+    border: 1px solid var(--light-steel);
+    color: var(--offwhite);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .form-group select option { background: var(--dark); }
+
+  .submit-btn {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s;
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: var(--dark-red); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--steel);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #home { padding: 0 1.5rem; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    h1 { font-size: clamp(2.8rem, 12vw, 7rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#home"><span>3R</span> MASSFIN</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-red-bar"></div>
+  <div class="hero-big-number">3R</div>
+
+  <div style="position:relative; z-index:1; padding-top: 72px;">
+    <div class="hero-tag">Destination for Complete Surface Finishing Solutions</div>
+    <h1>Surface<em>Finishing</em>Redefined</h1>
+    <p class="hero-desc">
+      Industrial-grade mass finishing machines built for precision, speed, and durability. Trusted by manufacturers across automotive, medical, and general engineering sectors.
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        View Machines
+      </a>
+      <a href="#contact" class="btn-secondary">Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">60<span>+</span></div>
+        <div class="stat-label">Media & Chemicals</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span></span></div>
+        <div class="stat-label">Machine Families</div>
+      </div>
+      <div>
+        <div class="stat-num">12<span>mo</span></div>
+        <div class="stat-label">Warranty Coverage</div>
+      </div>
+      <div>
+        <div class="stat-num">415<span>V</span></div>
+        <div class="stat-label">3-Phase Power</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2>Built For<br>Industry.</h2>
+      <p>
+        3R Massfin Equipments Pvt. Ltd. is a Dombivli-based manufacturer of surface finishing machinery, serving industries that demand precision and consistency at scale.
+      </p>
+      <p>
+        From small-bore deburring to high-throughput polishing lines, our machines handle ferrous and non-ferrous metals with zero compromise on surface integrity or dimensional accuracy.
+      </p>
+      <p>
+        Every machine is engineered for real-world shop floors — straightforward to operate, easy to maintain, and built to last.
+      </p>
+    </div>
+    <div class="about-right reveal reveal-delay-2">
+      <div class="about-feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.09 6.26L20 10l-5.91 1.74L12 18l-2.09-6.26L4 10l5.91-1.74z"/></svg>
+        </div>
+        <div>
+          <div class="feature-title">Precision Finishing</div>
+          <div class="feature-desc">No damage to surface or dimensional accuracy — compatible with complex geometries and tight tolerances.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div class="feature-title">High Throughput</div>
+          <div class="feature-desc">Batch processing for high volumes, with fast cycle times and consistent output across every run.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="feature-title">Reliable & Warrantied</div>
+          <div class="feature-desc">12 months from commissioning. Backed by a full service team and original spare parts supply.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="feature-title">Made in Dombivli</div>
+          <div class="feature-desc">Manufactured at MIDC Phase 1, Dombivli East, Maharashtra — locally built for global standards.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ─── -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-eyebrow">Our Machines</div>
+      <h2>Product<br>Range</h2>
+    </div>
+    <p style="color:var(--muted); font-size:0.95rem; font-weight:300; max-width:320px; line-height:1.7;">
+      Three proven technologies. Each built for a specific finishing challenge. All supported with in-house media and chemicals.
+    </p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- MAGNETIC -->
+    <div class="product-card reveal">
+      <div class="product-num">01</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="product-name">Magnetic Polishing Machine</div>
+      <div class="product-desc">
+        Uses a rotating magnetic field to drive stainless steel pins against workpieces. Ideal for deburring inner holes, crevices, and complex geometries that conventional media cannot reach.
+      </div>
+      <div class="product-specs">
+        <div class="spec-row">
+          <span class="spec-key">Models</span>
+          <span class="spec-val">3RMF90 → 3RMF180-2</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Max Load</span>
+          <span class="spec-val">3 – 25 kg / batch</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Power</span>
+          <span class="spec-val">1 – 5 HP</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Cycle Time</span>
+          <span class="spec-val">10 – 65 min</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Materials</span>
+          <span class="spec-val">Brass, SS, Al, Cu, WC</span>
+        </div>
+      </div>
+      <div class="product-tag">Table-top & Conveyor Type</div>
+    </div>
+
+    <!-- VIBRO -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-num">02</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M2 12v4c0 3.31 4.48 6 10 6s10-2.69 10-6v-4"/></svg>
+      </div>
+      <div class="product-name">Bowl Vibro Finishing Machine</div>
+      <div class="product-desc">
+        A vibrating bowl driven by an eccentric-weight induction motor. Handles deburring, descaling, edge-breaking, and polishing across a wide range of part types and batch sizes.
+      </div>
+      <div class="product-specs">
+        <div class="spec-row">
+          <span class="spec-key">Power</span>
+          <span class="spec-val">Up to 8 HP</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Vibration</span>
+          <span class="spec-key" style="color:var(--offwhite); font-weight:600;">900 – 3600 VPM</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Amplitude</span>
+          <span class="spec-val">1 – 10 mm</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Bowl Fill</span>
+          <span class="spec-val">80 – 90%</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Lead Angle</span>
+          <span class="spec-val">0° – 90°</span>
+        </div>
+      </div>
+      <div class="product-tag">Standard & VS Auto-Separation</div>
+    </div>
+
+    <!-- CENTRIFUGAL -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-num">03</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/><path d="M3 3l18 18"/></svg>
+      </div>
+      <div class="product-name">Centrifugal Disc Machine</div>
+      <div class="product-desc">
+        The fastest mass finishing method available. A rotating disc generates centrifugal force for rapid deburring, blending, and polishing of large batches with consistent results.
+      </div>
+      <div class="product-specs">
+        <div class="spec-row">
+          <span class="spec-key">Models</span>
+          <span class="spec-val">3RCD40 / 3RCD80</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Capacity</span>
+          <span class="spec-val">40 – 80 Litres</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Motor</span>
+          <span class="spec-val">2.2 – 3.7 kW</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Speed</span>
+          <span class="spec-val">0 – 300 RPM</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Discharge</span>
+          <span class="spec-val">Auto 145° Turn</span>
+        </div>
+      </div>
+      <div class="product-tag">PLC / Timer Control Panel</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2>Talk To<br>Our Team</h2>
+      <p>
+        Whether you need a machine recommendation, consumables, or after-sales support — we're here. Reach us directly or fill out the form and we'll get back to you promptly.
+      </p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-value">11, GNP Solitaire Industrial Co-op Soc. Ltd.,<br>MIDC Phase 1, Opp. Fire Station,<br>Dombivli East, Thane 421203, MH</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.17 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">
+              <a href="tel:+917400242222">+91 7400242222</a><br>
+              <a href="tel:+919137353728">+91 9137353728</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">
+              <a href="mailto:sales@3rmassfin.com">sales@3rmassfin.com</a><br>
+              <a href="mailto:marketing@3rmassfin.com">marketing@3rmassfin.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Website</div>
+            <div class="contact-item-value">
+              <a href="http://www.3rmassfin.com" target="_blank">www.3rmassfin.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Company name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Machine of Interest</label>
+        <select>
+          <option value="" disabled selected>Select a machine</option>
+          <option>Magnetic Polishing Machine</option>
+          <option>Bowl Vibro Finishing Machine</option>
+          <option>Centrifugal Disc Machine</option>
+          <option>Media & Chemicals Only</option>
+          <option>Not sure — need guidance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell us about your application, material, batch size, or any questions..."></textarea>
+      </div>
+      <button class="submit-btn">
+        Send Enquiry &nbsp;→
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo"><span>3R</span> MASSFIN EQUIPMENTS PVT. LTD.</div>
+  <div class="footer-copy">© 2025 3R Massfin Equipments Pvt. Ltd. All rights reserved.</div>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+    });
+  });
+</script>
+</body>
+</html>
